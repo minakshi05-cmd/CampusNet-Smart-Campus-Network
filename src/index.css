@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-width: 220px;
+  --header-height: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 3D canvas container */
+.canvas-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(180deg, #e8f4fd 0%, #c8e6f8 40%, #a8d8f0 100%);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/* Signal badge colors */
+.signal-excellent { @apply bg-green-100 text-green-800 border-green-200; }
+.signal-good      { @apply bg-lime-100 text-lime-800 border-lime-200; }
+.signal-moderate  { @apply bg-amber-100 text-amber-800 border-amber-200; }
+.signal-weak      { @apply bg-orange-100 text-orange-800 border-orange-200; }
+.signal-none      { @apply bg-red-100 text-red-800 border-red-200; }
+.signal-offline   { @apply bg-slate-100 text-slate-600 border-slate-200; }
+
+/* Load status colors */
+.load-low       { @apply bg-green-100 text-green-800; }
+.load-moderate  { @apply bg-blue-100 text-blue-800; }
+.load-high      { @apply bg-amber-100 text-amber-800; }
+.load-overloaded{ @apply bg-red-100 text-red-800; }
+.load-offline   { @apply bg-slate-100 text-slate-600; }
+
+/* Transitions */
+.page-transition {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Panel slide in */
+.panel-slide-in {
+  animation: slideIn 0.25s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Pulsing AP indicator */
+.ap-pulse {
+  animation: apPulse 2s ease-in-out infinite;
+}
+
+@keyframes apPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.15); opacity: 0.8; }
+}
