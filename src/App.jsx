@@ -16,6 +16,7 @@ import Settings from './pages/Settings';
 function AppContent() {
   const [activePage, setActivePage] = useState('overview');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     return localStorage.getItem('airscape_authenticated') === 'true';
   });
@@ -58,13 +59,15 @@ function AppContent() {
   const isFullBleedPage = ['campus', 'campus_twin', 'coverage', 'heatmap', 'users'].includes(activePage);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-100 text-slate-800 font-sans select-none">
-      {/* Persistent Left Navigation Sidebar */}
+    <div className="flex h-screen h-dvh-screen w-full overflow-hidden bg-slate-100 text-slate-800 font-sans select-none">
+      {/* Persistent Left Navigation Sidebar (Drawer on mobile/tablet, fixed column on lg+) */}
       <Sidebar
         activePage={activePage}
         setActivePage={setActivePage}
         isCollapsed={isSidebarCollapsed}
         setIsCollapsed={setIsSidebarCollapsed}
+        isMobileOpen={isMobileSidebarOpen}
+        setIsMobileOpen={setIsMobileSidebarOpen}
       />
 
       {/* Main Viewport Container */}
@@ -74,16 +77,18 @@ function AppContent() {
           activePage={activePage}
           onNavigate={setActivePage}
           onSignOut={handleSignOut}
+          isMobileSidebarOpen={isMobileSidebarOpen}
+          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
         />
 
         {/* Dynamic Page Content Viewport */}
-        <main className={`flex-1 min-h-0 overflow-hidden ${isFullBleedPage ? 'p-0' : 'overflow-y-auto p-4 sm:p-5'}`}>
+        <main className={`flex-1 min-h-0 overflow-x-hidden ${isFullBleedPage ? 'overflow-hidden p-0' : 'overflow-y-auto p-3 sm:p-4 md:p-5'}`}>
           {isFullBleedPage ? (
             <div className="h-full w-full">
               {renderActivePage()}
             </div>
           ) : (
-            <div className="max-w-7xl mx-auto h-full min-h-0">
+            <div className="max-w-7xl mx-auto lg:h-full min-h-0">
               {renderActivePage()}
             </div>
           )}

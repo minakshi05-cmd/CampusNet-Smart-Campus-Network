@@ -43,19 +43,19 @@ export function Card({ children, className = '', padding = true, ...props }) {
 // ─── Section Header ───────────────────────────────────────────────────────
 export function SectionHeader({ title, subtitle, action, icon: Icon }) {
   return (
-    <div className="flex items-start justify-between mb-4">
-      <div className="flex items-center gap-2.5">
+    <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
+      <div className="flex items-center gap-2.5 min-w-0">
         {Icon && (
-          <div className="w-7 h-7 flex items-center justify-center bg-brand-50 text-brand-600 rounded-lg">
+          <div className="w-7 h-7 flex-shrink-0 flex items-center justify-center bg-brand-50 text-brand-600 rounded-lg">
             <Icon size={14} />
           </div>
         )}
-        <div>
+        <div className="min-w-0">
           <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
           {subtitle && <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>}
         </div>
       </div>
-      {action && <div>{action}</div>}
+      {action && <div className="flex-shrink-0">{action}</div>}
     </div>
   );
 }
@@ -72,16 +72,16 @@ export function KpiCard({ label, value, sub, icon: Icon, color = 'brand', trend 
   const c = colorMap[color] ?? colorMap.brand;
 
   return (
-    <div className={`${c.bg} rounded-xl p-4 border border-white`}>
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-xs font-medium text-slate-500 mb-1">{label}</p>
-          <p className={`text-2xl font-bold ${c.text} leading-none`}>{value}</p>
-          {sub && <p className="text-xs text-slate-400 mt-1">{sub}</p>}
+    <div className={`${c.bg} rounded-xl p-3 sm:p-4 border border-white min-w-0`}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] sm:text-xs font-medium text-slate-500 mb-1 truncate">{label}</p>
+          <p className={`text-xl sm:text-2xl font-bold ${c.text} leading-tight break-words`}>{value}</p>
+          {sub && <p className="text-[11px] sm:text-xs text-slate-400 mt-1 leading-snug">{sub}</p>}
         </div>
         {Icon && (
-          <div className={`w-9 h-9 rounded-xl bg-white flex items-center justify-center ${c.icon} shadow-sm`}>
-            <Icon size={18} />
+          <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white flex items-center justify-center ${c.icon} shadow-sm flex-shrink-0`}>
+            <Icon size={17} />
           </div>
         )}
       </div>
@@ -193,16 +193,16 @@ export function Input({ label, error, className = '', ...props }) {
 export function Modal({ isOpen, onClose, title, children, width = 'max-w-md' }) {
   if (!isOpen) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" onClick={onClose} />
-      <div className={`relative bg-white rounded-2xl shadow-popover w-full ${width} animate-fade-in`}>
-        <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-slate-100">
+      <div className={`relative bg-white rounded-2xl shadow-popover w-full ${width} max-h-[90vh] flex flex-col overflow-hidden animate-fade-in`}>
+        <div className="flex items-center justify-between px-4 sm:px-5 pt-4 sm:pt-5 pb-3 sm:pb-4 border-b border-slate-100 flex-shrink-0">
           <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100">
             <X size={16} />
           </button>
         </div>
-        <div className="px-5 py-4">{children}</div>
+        <div className="px-4 sm:px-5 py-4 overflow-y-auto">{children}</div>
       </div>
     </div>
   );
@@ -303,10 +303,10 @@ export function CoverageLegend({ compact = false }) {
   return (
     <div className={`flex ${compact ? 'flex-row flex-wrap gap-2' : 'flex-col gap-1.5'}`}>
       {items.map(({ color, label, sub }) => (
-        <div key={label} className="flex items-center gap-2">
+        <div key={label} className="flex items-center gap-2 min-w-0">
           <div className={`w-3 h-3 rounded-xs ${color} flex-shrink-0`} />
-          <span className="text-xs font-medium text-slate-700">{label}</span>
-          {!compact && <span className="text-xs text-slate-400 font-mono ml-auto">{sub}</span>}
+          <span className="text-xs font-medium text-slate-700 truncate">{label}</span>
+          {!compact && <span className="text-[11px] sm:text-xs text-slate-400 font-mono ml-auto flex-shrink-0">{sub}</span>}
         </div>
       ))}
     </div>

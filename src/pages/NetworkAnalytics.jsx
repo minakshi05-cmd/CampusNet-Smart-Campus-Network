@@ -77,9 +77,9 @@ export default function NetworkAnalytics() {
   return (
     <div className="space-y-6 pb-8">
       {/* Top Banner with Filter */}
-      <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center space-x-3">
-          <div className="p-3 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+          <div className="p-3 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 flex-shrink-0">
             <BarChart3 className="w-6 h-6" />
           </div>
           <div>
@@ -93,7 +93,7 @@ export default function NetworkAnalytics() {
         </div>
 
         {/* Time Filter Buttons */}
-        <div className="flex items-center space-x-2 bg-navy-850 p-1.5 rounded-xl border border-navy-750 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-navy-850 p-1.5 rounded-xl border border-navy-750 text-xs">
           <Clock className="w-3.5 h-3.5 text-slate-400 ml-2 mr-1" />
           <span className="text-slate-400 font-medium">History Window:</span>
           {['1m', '5m', 'all'].map((mode) => (
@@ -115,8 +115,8 @@ export default function NetworkAnalytics() {
       {/* Grid: Signal RSSI History & Bandwidth Telemetry */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Chart 1: Avg RSSI over Time */}
-        <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-white">Mean Campus Signal Strength (RSSI)</h3>
               <p className="text-xs text-slate-400">Time-series tracking of average client reception</p>
@@ -160,8 +160,8 @@ export default function NetworkAnalytics() {
         </div>
 
         {/* Chart 2: Offered vs Served Bandwidth */}
-        <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-white">Bandwidth Throughput: Offered vs Served</h3>
               <p className="text-xs text-slate-400">Visualizing saturation and network throttling</p>
@@ -257,8 +257,8 @@ export default function NetworkAnalytics() {
         </div>
 
         {/* AP Client Distribution Bar Chart (2 cols) */}
-        <div className="lg:col-span-2 p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-2 p-4 sm:p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-white">Client Distribution across AP Nodes</h3>
               <p className="text-xs text-slate-400">Detecting un-balanced AP associations</p>
@@ -286,8 +286,8 @@ export default function NetworkAnalytics() {
       {/* Grid: Handover Evolution & Congestion Distribution */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Handover Count over Time */}
-        <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-white">Cumulative Roaming Handovers</h3>
               <p className="text-xs text-slate-400">Total client associations transferred between APs</p>
@@ -325,8 +325,8 @@ export default function NetworkAnalytics() {
         </div>
 
         {/* Connected vs Disconnected Users over Time */}
-        <div className="p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-navy-900 border border-navy-800 shadow-xl space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-white">Association Stability: Connected vs Disconnected</h3>
               <p className="text-xs text-slate-400">Verifying coverage continuity as pedestrians roam</p>

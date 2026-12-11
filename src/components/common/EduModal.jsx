@@ -28,10 +28,10 @@ export default function EduModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-      <div className="bg-navy-900 border border-navy-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in duration-200">
+      <div className="bg-navy-900 border border-navy-700 rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-navy-850 border-b border-navy-750">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-navy-850 border-b border-navy-750 flex-shrink-0">
           <div className="flex items-center space-x-3">
             <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
               <BookOpen className="w-5 h-5" />
@@ -55,7 +55,7 @@ export default function EduModal({ isOpen, onClose }) {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-navy-750 px-6 bg-navy-900 overflow-x-auto">
+        <div className="flex border-b border-navy-750 px-4 sm:px-6 bg-navy-900 overflow-x-auto flex-shrink-0">
           {TABS.map((t) => {
             const Icon = t.icon;
             const isSelected = activeTab === t.id;
@@ -77,7 +77,7 @@ export default function EduModal({ isOpen, onClose }) {
         </div>
 
         {/* Tab Content Area */}
-        <div className="p-6 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-300 leading-relaxed">
           {activeTab === 'twin' && (
             <div className="space-y-4">
               <h3 className="text-sm font-bold text-white flex items-center space-x-2">
@@ -224,7 +224,7 @@ export default function EduModal({ isOpen, onClose }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 bg-navy-850 border-t border-navy-750 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-3 bg-navy-850 border-t border-navy-750 flex items-center justify-between gap-2 flex-shrink-0">
           <span className="text-[11px] text-slate-500 font-mono">
             CampusNet Twin v1.0 • Educational Edition
           </span>

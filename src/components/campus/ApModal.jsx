@@ -83,7 +83,7 @@ export default function ApModal({ apId, onClose }) {
   };
 
   return (
-    <div className="fixed inset-y-0 right-0 w-80 sm:w-96 bg-navy-900 border-l border-navy-750 shadow-2xl z-40 flex flex-col justify-between overflow-y-auto">
+    <div className="fixed inset-y-0 right-0 w-[90vw] max-w-[360px] sm:w-96 bg-navy-900 border-l border-navy-750 shadow-2xl z-40 flex flex-col justify-between overflow-y-auto">
       <div>
         {/* Drawer Header */}
         <div className="p-5 bg-navy-850 border-b border-navy-750 flex items-center justify-between">

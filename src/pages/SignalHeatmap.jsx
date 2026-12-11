@@ -35,11 +35,11 @@ export default function SignalHeatmap() {
   };
 
   return (
-    <div className="h-full flex flex-col lg:flex-row gap-4 page-transition">
+    <div className="h-full flex flex-col lg:flex-row gap-4 page-transition overflow-y-auto lg:overflow-hidden p-3 sm:p-4 lg:p-0">
       {/* Main 3D Heatmap Canvas */}
-      <div className="flex-1 min-w-0 flex flex-col gap-3 h-full">
+      <div className="min-w-0 flex flex-col gap-3 flex-shrink-0 lg:flex-1 lg:h-full">
         {/* KPI Summary Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-shrink-0">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 flex-shrink-0">
           <KpiCard
             label="Estimated Coverage"
             value={`${coveragePercent}%`}
@@ -71,7 +71,7 @@ export default function SignalHeatmap() {
         </div>
 
         {/* 3D Canvas Card */}
-        <Card padding={false} className="flex-1 min-h-[420px] relative overflow-hidden border border-slate-200">
+        <Card padding={false} className="h-[300px] sm:h-[380px] lg:h-auto lg:flex-1 lg:min-h-[420px] relative overflow-hidden border border-slate-200">
           <Campus3D
             style={{ height: '100%', width: '100%' }}
             onAPSelect={handleAPSelect}
@@ -80,15 +80,15 @@ export default function SignalHeatmap() {
           />
 
           {/* Interactive Hint Banner */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-sm text-xs text-slate-700 px-4 py-1.5 rounded-full shadow-md border border-slate-200 pointer-events-none select-none flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>Continuous Log-Distance Path Loss Heatmap · Click any AP or rooftop to inspect</span>
+          <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100%-1.5rem)] bg-white/95 backdrop-blur-sm text-[11px] sm:text-xs text-slate-700 px-3 sm:px-4 py-1.5 rounded-full shadow-md border border-slate-200 pointer-events-none select-none flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse flex-shrink-0" />
+            <span className="truncate sm:whitespace-normal">Continuous Log-Distance Path Loss Heatmap · Click any AP or rooftop to inspect</span>
           </div>
 
           {/* Reset Camera Button */}
           <button
             onClick={() => { setCameraReset(true); setTimeout(() => setCameraReset(false), 100); }}
-            className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors flex items-center gap-1.5 z-10"
+            className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors flex items-center gap-1.5 z-10"
           >
             <RefreshCw size={13} className="text-slate-500" />
             <span>Reset Camera</span>
@@ -97,7 +97,7 @@ export default function SignalHeatmap() {
       </div>
 
       {/* Right Controls & Analysis Panel */}
-      <div className="w-full lg:w-80 flex flex-col gap-3 flex-shrink-0 overflow-y-auto">
+      <div className="w-full lg:w-80 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-3 flex-shrink-0 lg:overflow-y-auto">
         {/* Coverage Filter & Controls */}
         <Card>
           <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100">

@@ -48,7 +48,7 @@ export default function APPanel({ apId, onClose }) {
   };
 
   return (
-    <div className="w-72 bg-white border-l border-slate-200 flex flex-col h-full shadow-panel panel-slide-in flex-shrink-0">
+    <div className="w-[85vw] max-w-[300px] sm:w-72 bg-white border-l border-slate-200 flex flex-col h-full shadow-xl lg:shadow-panel panel-slide-in flex-shrink-0 absolute inset-y-0 right-0 z-30 lg:static lg:z-auto">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
         <div className="flex items-center gap-2">

@@ -56,12 +56,12 @@ export default function Settings() {
   return (
     <div className="space-y-5 page-transition">
       {/* Top Banner */}
-      <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center space-x-3.5">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center space-x-3.5 min-w-0">
           <div className="p-2.5 rounded-xl bg-brand-50 text-brand-600 border border-brand-100 flex-shrink-0">
             <SettingsIcon className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h1 className="text-base font-bold text-slate-900 tracking-tight">
               Settings & RF Propagation Parameters
             </h1>
@@ -88,7 +88,7 @@ export default function Settings() {
           <ShieldCheck size={18} />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-bold text-slate-900 text-sm">AirScape Local Planning Architecture</span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-800 border border-green-200">
               Active · Local Storage
@@ -237,32 +237,32 @@ export default function Settings() {
             </p>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                <div>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <span className="font-semibold text-slate-800 block">Low to Moderate Boundary</span>
                   <span className="text-[10px] text-slate-500">Normal load transitions to active usage</span>
                 </div>
-                <span className="font-mono font-bold text-blue-600 text-sm">
+                <span className="font-mono font-bold text-blue-600 text-sm flex-shrink-0">
                   {radioConfig.congestionThresholds?.low ?? 40}%
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                <div>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <span className="font-semibold text-slate-800 block">High Load Warning Threshold</span>
                   <span className="text-[10px] text-slate-500">Channel starts experiencing contention</span>
                 </div>
-                <span className="font-mono font-bold text-amber-600 text-sm">
+                <span className="font-mono font-bold text-amber-600 text-sm flex-shrink-0">
                   {radioConfig.congestionThresholds?.moderate ?? 70}%
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                <div>
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <span className="font-semibold text-slate-800 block">Critical Congestion Alert</span>
                   <span className="text-[10px] text-slate-500">Triggers overload alerts and throughput degradation</span>
                 </div>
-                <span className="font-mono font-bold text-red-600 text-sm">
+                <span className="font-mono font-bold text-red-600 text-sm flex-shrink-0">
                   {radioConfig.congestionThresholds?.critical ?? 85}%
                 </span>
               </div>
@@ -339,7 +339,7 @@ export default function Settings() {
       </div>
 
       {/* Danger Zone: Factory Reset */}
-      <div className="p-5 rounded-2xl bg-white border border-red-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-red-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-sm font-bold text-red-600 flex items-center space-x-2">
             <AlertTriangle className="w-4 h-4" />
@@ -355,11 +355,12 @@ export default function Settings() {
             variant="danger"
             size="sm"
             onClick={() => setShowFactoryConfirm(true)}
+            className="self-start sm:self-auto flex-shrink-0"
           >
             Restore Default Campus
           </Button>
         ) : (
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="secondary"
               size="sm"

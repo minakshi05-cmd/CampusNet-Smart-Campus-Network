@@ -17,6 +17,16 @@ html, body, #root {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  overflow-x: hidden;
+}
+
+@supports (height: 100dvh) {
+  .h-dvh-screen {
+    height: 100dvh;
+  }
+  .min-h-dvh-screen {
+    min-height: 100dvh;
+  }
 }
 
 body {

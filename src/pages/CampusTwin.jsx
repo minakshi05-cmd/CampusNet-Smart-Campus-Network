@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   Plus, RotateCcw, Undo2, Move, Trash2, Edit3,
   Wifi, Building2, Users, Eye, EyeOff,
-  ArrowUp, ArrowDown, ArrowLeft, ArrowRight,
+  ArrowUp, ArrowDown, ArrowLeft, ArrowRight, SlidersHorizontal, X,
 } from 'lucide-react';
 import { useSimulation } from '../context/SimulationContext';
 import Campus3D from '../components/campus/Campus3D';
@@ -25,6 +25,7 @@ export default function CampusExplorer() {
   const [cameraReset, setCameraReset] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [placementMsg, setPlacementMsg] = useState('');
+  const [isToolbarOpen, setIsToolbarOpen] = useState(false);
 
   const selectedAP = accessPoints.find((a) => a.id === selectedApId);
   const selectedBuilding = buildings.find((b) => b.id === selectedBuildingId);
@@ -34,22 +35,26 @@ export default function CampusExplorer() {
     setSelectedApId(ap.id);
     setSelectedBuildingId(null);
     setSelectedUserId(null);
+    setIsToolbarOpen(false);
   };
   const handleBuildingSelect = (b) => {
     setSelectedBuildingId(b.id);
     setSelectedApId(null);
     setSelectedUserId(null);
+    setIsToolbarOpen(false);
   };
   const handleUserSelect = (u) => {
     setSelectedUserId(u.id);
     setSelectedApId(null);
     setSelectedBuildingId(null);
+    setIsToolbarOpen(false);
   };
 
   const startAddAP = () => {
     setPlacementMode('add_ap');
     setPlacementMsg('Click a location on the campus to place the access point.');
     setSelectedApId(null);
+    setIsToolbarOpen(false);
   };
 
   const cancelPlacement = () => {
@@ -59,21 +64,54 @@ export default function CampusExplorer() {
 
   const toggleLayer = (key) => setMapLayers((prev) => ({ ...prev, [key]: !prev[key] }));
 
+  const hasRightPanel = Boolean(selectedApId || selectedBuildingId || selectedUserId);
+
   return (
-    <div className="h-full flex gap-0 page-transition">
-      {/* Left toolbar */}
-      <div className="w-52 border-r border-slate-200 bg-white flex flex-col flex-shrink-0">
+    <div className="relative h-full flex gap-0 page-transition overflow-hidden">
+      {/* Mobile / Tablet Drawer Backdrop */}
+      {(isToolbarOpen || hasRightPanel) && (
+        <div
+          className="absolute inset-0 bg-slate-900/30 z-20 lg:hidden"
+          onClick={() => {
+            setIsToolbarOpen(false);
+            setSelectedApId(null);
+            setSelectedBuildingId(null);
+            setSelectedUserId(null);
+          }}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Left toolbar (Drawer on < lg, persistent sidebar on lg+) */}
+      <div
+        className={`
+          absolute inset-y-0 left-0 z-30 w-64 sm:w-60 lg:static lg:z-auto lg:w-52
+          border-r border-slate-200 bg-white flex flex-col flex-shrink-0
+          transition-transform duration-200 ease-out shadow-xl lg:shadow-none
+          ${isToolbarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+        `}
+      >
         <div className="px-3 py-3 border-b border-slate-100">
-          <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center justify-between mb-3 gap-2">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Campus Editor</span>
-            <button
-              onClick={() => setEditMode((e) => !e)}
-              className={`text-xs px-2 py-1 rounded font-medium transition-colors ${
-                editMode ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
-            >
-              {editMode ? 'Editing' : 'View'}
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                onClick={() => setEditMode((e) => !e)}
+                className={`text-xs px-2 py-1 rounded font-medium transition-colors ${
+                  editMode ? 'bg-brand-50 text-brand-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                {editMode ? 'Editing' : 'View'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsToolbarOpen(false)}
+                className="lg:hidden p-1 rounded text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                aria-label="Close Campus Editor tools"
+              >
+                <X size={15} />
+              </button>
+            </div>
           </div>
 
           {/* AP Actions */}
@@ -166,11 +204,44 @@ export default function CampusExplorer() {
 
       {/* 3D Canvas */}
       <div className="flex-1 relative min-w-0">
+        {/* Mobile / Tablet Floating Controls */}
+        <div className="lg:hidden absolute top-3 left-3 z-10 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setIsToolbarOpen(true)}
+            className="flex items-center gap-1.5 bg-white/95 backdrop-blur-sm border border-slate-200 shadow-md rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-white transition-colors"
+          >
+            <SlidersHorizontal size={14} className="text-brand-600" />
+            <span>Tools & Layers</span>
+          </button>
+          <button
+            type="button"
+            onClick={placementMode === 'add_ap' ? cancelPlacement : startAddAP}
+            className={`flex items-center gap-1 shadow-md rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              placementMode === 'add_ap'
+                ? 'bg-brand-600 text-white'
+                : 'bg-white/95 backdrop-blur-sm border border-slate-200 text-slate-700 hover:bg-white'
+            }`}
+          >
+            <Plus size={13} />
+            <span>{placementMode === 'add_ap' ? 'Cancel' : 'Add AP'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { setCameraReset(true); setTimeout(() => setCameraReset(false), 100); }}
+            className="bg-white/95 backdrop-blur-sm border border-slate-200 shadow-md rounded-lg p-1.5 text-slate-700 hover:bg-white transition-colors"
+            title="Reset Camera View"
+            aria-label="Reset Camera View"
+          >
+            <RotateCcw size={14} />
+          </button>
+        </div>
+
         {/* Placement hint */}
         {placementMode === 'add_ap' && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 bg-brand-600 text-white text-xs px-4 py-2 rounded-full shadow-lg">
-            {placementMsg}
-            <button onClick={cancelPlacement} className="ml-3 opacity-75 hover:opacity-100">&times;</button>
+          <div className="absolute top-14 lg:top-4 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100%-2rem)] text-center bg-brand-600 text-white text-xs px-3.5 py-2 rounded-full shadow-lg flex items-center gap-2">
+            <span>{placementMsg}</span>
+            <button onClick={cancelPlacement} className="opacity-75 hover:opacity-100 flex-shrink-0">&times;</button>
           </div>
         )}
 
@@ -183,8 +254,9 @@ export default function CampusExplorer() {
         />
 
         {/* Camera hint */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-sm text-xs text-slate-500 px-3 py-1.5 rounded-full shadow-panel border border-slate-100 pointer-events-none select-none">
-          Drag to rotate · Scroll to zoom · Right-drag to pan
+        <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100%-1.5rem)] truncate bg-white/90 backdrop-blur-sm text-[11px] sm:text-xs text-slate-500 px-3 py-1.5 rounded-full shadow-panel border border-slate-100 pointer-events-none select-none">
+          <span className="hidden md:inline">Drag to rotate · Scroll to zoom · Right-drag to pan</span>
+          <span className="md:hidden">Drag to rotate · Pinch to zoom · Tap object</span>
         </div>
       </div>
 
@@ -262,7 +334,7 @@ function BuildingPanel({
   };
 
   return (
-    <div className="w-64 bg-white border-l border-slate-200 flex flex-col flex-shrink-0 panel-slide-in overflow-y-auto">
+    <div className="w-[85vw] max-w-[300px] sm:w-64 bg-white border-l border-slate-200 flex flex-col flex-shrink-0 panel-slide-in overflow-y-auto h-full absolute inset-y-0 right-0 z-30 lg:static lg:z-auto shadow-xl lg:shadow-none">
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 flex-shrink-0">
         <div className="flex items-center gap-2">
           <Building2 size={15} className="text-brand-600" />
@@ -420,7 +492,7 @@ function UserPanel({ user, ap, onClose }) {
   if (!user) return null;
   const sig = user.signalCategory;
   return (
-    <div className="w-56 bg-white border-l border-slate-200 flex flex-col flex-shrink-0 panel-slide-in">
+    <div className="w-[85vw] max-w-[280px] sm:w-56 bg-white border-l border-slate-200 flex flex-col flex-shrink-0 panel-slide-in overflow-y-auto h-full absolute inset-y-0 right-0 z-30 lg:static lg:z-auto shadow-xl lg:shadow-none">
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
           <Users size={15} className="text-brand-600" />

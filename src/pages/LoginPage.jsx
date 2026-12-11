@@ -71,7 +71,8 @@ export default function LoginPage({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen w-screen bg-slate-900 flex flex-col justify-center items-center p-4 relative overflow-hidden select-none font-sans">
+    <div className="h-screen h-dvh-screen w-full bg-slate-900 overflow-y-auto overflow-x-hidden select-none font-sans relative">
+      <div className="min-h-full w-full flex flex-col justify-center items-center px-4 py-6 sm:py-8 relative">
       {/* Background Ambience / RF Rings */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl" />
@@ -95,7 +96,7 @@ export default function LoginPage({ onLoginSuccess }) {
         </div>
 
         {/* Main Card */}
-        <div className="bg-slate-800/90 backdrop-blur-xl border border-slate-700/70 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-black/50 space-y-5">
+        <div className="bg-slate-800/90 backdrop-blur-xl border border-slate-700/70 rounded-2xl p-5 sm:p-7 shadow-2xl shadow-black/50 space-y-5">
           {authFeedback && (
             <div
               className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
@@ -223,19 +224,20 @@ export default function LoginPage({ onLoginSuccess }) {
 
         {/* Feature Highlights Footer */}
         <div className="grid grid-cols-3 gap-2 text-center text-[10px] text-slate-400">
-          <div className="p-2 bg-slate-800/40 border border-slate-800 rounded-lg">
+          <div className="p-2 bg-slate-800/40 border border-slate-800 rounded-lg min-w-0">
             <div className="font-bold text-slate-300">6 Buildings</div>
             <div>Full Rooftop APs</div>
           </div>
-          <div className="p-2 bg-slate-800/40 border border-slate-800 rounded-lg">
+          <div className="p-2 bg-slate-800/40 border border-slate-800 rounded-lg min-w-0">
             <div className="font-bold text-slate-300">Log-Distance RF</div>
             <div>RSSI & Heatmap</div>
           </div>
-          <div className="p-2 bg-slate-800/40 border border-slate-800 rounded-lg">
+          <div className="p-2 bg-slate-800/40 border border-slate-800 rounded-lg min-w-0">
             <div className="font-bold text-slate-300">User Scenarios</div>
             <div>Dynamic Congestion</div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

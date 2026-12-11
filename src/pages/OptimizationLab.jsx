@@ -134,12 +134,12 @@ export default function OptimizationLab({ onNavigate }) {
   return (
     <div className="space-y-5 page-transition">
       {/* Top Banner */}
-      <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center space-x-3.5">
+      <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-center space-x-3.5 min-w-0">
           <div className="p-2.5 rounded-xl bg-brand-50 text-brand-600 border border-brand-100 flex-shrink-0">
             <Sliders className="w-5 h-5" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h1 className="text-base font-bold text-slate-900 tracking-tight">
               Coverage Improvement & Design Comparison
             </h1>
@@ -150,7 +150,7 @@ export default function OptimizationLab({ onNavigate }) {
         </div>
 
         {/* Baseline Actions */}
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="primary"
             size="sm"
@@ -177,10 +177,10 @@ export default function OptimizationLab({ onNavigate }) {
       </div>
 
       {/* Before-and-After Comparison Scorecard */}
-      <Card>
+      <Card className="min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2">
           <div className="flex items-center space-x-2">
-            <FileCheck className="w-4 h-4 text-brand-600" />
+            <FileCheck className="w-4 h-4 text-brand-600 flex-shrink-0" />
             <h2 className="text-sm font-bold text-slate-900">Before-and-After Design Comparison</h2>
           </div>
           <span className="text-xs text-slate-500">
@@ -190,14 +190,14 @@ export default function OptimizationLab({ onNavigate }) {
           </span>
         </div>
 
-        <div className="overflow-x-auto pt-3">
-          <table className="w-full text-left border-collapse text-xs">
+        <div tabIndex={0} role="region" aria-label="Before and after design comparison table" className="overflow-x-auto pt-3">
+          <table className="w-full text-left border-collapse text-xs min-w-[520px]">
             <thead>
               <tr className="border-b border-slate-100 text-slate-400 uppercase text-[10px] tracking-wider font-semibold">
-                <th className="py-2.5 px-3">Network Metric</th>
-                <th className="py-2.5 px-3">Baseline State</th>
-                <th className="py-2.5 px-3">Current Active Design</th>
-                <th className="py-2.5 px-3">Calculated Variance (Delta)</th>
+                <th className="py-2.5 px-3 whitespace-nowrap">Network Metric</th>
+                <th className="py-2.5 px-3 whitespace-nowrap">Baseline State</th>
+                <th className="py-2.5 px-3 whitespace-nowrap">Current Active Design</th>
+                <th className="py-2.5 px-3 whitespace-nowrap">Calculated Variance (Delta)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-sans">
@@ -330,9 +330,9 @@ export default function OptimizationLab({ onNavigate }) {
 
       {/* Optimization Recommendations Engine */}
       <Card>
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div className="flex items-center space-x-2 text-brand-700">
-            <Sparkles className="w-5 h-5 text-brand-600" />
+            <Sparkles className="w-5 h-5 text-brand-600 flex-shrink-0" />
             <h2 className="text-sm font-bold text-slate-900">Rule-Based Network Recommendations</h2>
           </div>
           <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100">
@@ -355,19 +355,19 @@ export default function OptimizationLab({ onNavigate }) {
               return (
                 <div
                   key={rec.id}
-                  className={`p-4 rounded-xl border text-xs space-y-2.5 transition-all ${
+                  className={`p-3.5 sm:p-4 rounded-xl border text-xs space-y-2.5 transition-all ${
                     rec.severity === 'critical'
                       ? 'bg-red-50/40 border-red-200'
                       : 'bg-slate-50 border-slate-200'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center space-x-2">
-                      <Zap className={`w-4 h-4 shrink-0 ${rec.severity === 'critical' ? 'text-red-600' : 'text-amber-500'}`} />
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
+                    <div className="flex items-start space-x-2 min-w-0">
+                      <Zap className={`w-4 h-4 shrink-0 mt-0.5 ${rec.severity === 'critical' ? 'text-red-600' : 'text-amber-500'}`} />
                       <h4 className="font-bold text-slate-900 text-sm">{rec.title}</h4>
                     </div>
                     {isApplied ? (
-                      <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center space-x-1">
+                      <span className="self-start px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold inline-flex items-center space-x-1 flex-shrink-0">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Applied</span>
                       </span>
@@ -376,7 +376,7 @@ export default function OptimizationLab({ onNavigate }) {
                         variant="primary"
                         size="sm"
                         onClick={() => handleApplyRecommendation(rec)}
-                        className="flex-shrink-0"
+                        className="self-start sm:flex-shrink-0"
                       >
                         {rec.actionLabel}
                       </Button>
@@ -469,9 +469,9 @@ export default function OptimizationLab({ onNavigate }) {
               {savedDesigns.map((design) => (
                 <div
                   key={design.id}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs transition-colors hover:bg-slate-100/60"
+                  className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs transition-colors hover:bg-slate-100/60"
                 >
-                  <div className="min-w-0 flex-1 pr-3">
+                  <div className="min-w-0 flex-1 sm:pr-3">
                     <span className="font-bold text-slate-900 block truncate">{design.name}</span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
                       {design.accessPoints?.length ?? 0} APs · {design.coveragePercent ?? 0}% est. cov. · {new Date(design.createdAt).toLocaleDateString()}

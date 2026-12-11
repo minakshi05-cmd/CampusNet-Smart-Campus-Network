@@ -46,7 +46,7 @@ export default function CongestionMonitor({ onNavigate }) {
   return (
     <div className="space-y-4 page-transition">
       {/* KPI Row with Metric Explanations */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         <div className="flex flex-col">
           <KpiCard
             label="Total AP Inventory"
@@ -102,7 +102,7 @@ export default function CongestionMonitor({ onNavigate }) {
 
       {/* AP Breakdown Table */}
       <Card padding={false}>
-        <div className="px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold text-slate-900">Per-Access Point Load & Capacity Breakdown</h2>
             <p className="text-[11px] text-slate-500">
@@ -124,10 +124,10 @@ export default function CongestionMonitor({ onNavigate }) {
               <div
                 key={ap.id}
                 onClick={() => focusAP(ap.id)}
-                className="flex flex-col md:flex-row md:items-center gap-3 px-5 py-3.5 hover:bg-blue-50/40 transition-colors cursor-pointer group"
+                className="flex flex-col md:flex-row md:items-center gap-3 px-4 sm:px-5 py-3.5 hover:bg-blue-50/40 transition-colors cursor-pointer group"
               >
                 {/* Status Dot */}
-                <div className="flex items-center gap-3 min-w-[200px]">
+                <div className="flex items-center gap-3 min-w-0 md:min-w-[200px]">
                   <div
                     className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${
                       !ap.isOnline
@@ -139,11 +139,11 @@ export default function CongestionMonitor({ onNavigate }) {
                         : 'bg-emerald-500'
                     }`}
                   />
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs font-bold text-slate-900 truncate group-hover:text-blue-600 transition-colors">
                       {ap.name}
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono">
+                    <div className="text-[11px] text-slate-400 font-mono truncate">
                       {ap.id} · {getBuildingName(ap)}
                     </div>
                   </div>
@@ -155,20 +155,28 @@ export default function CongestionMonitor({ onNavigate }) {
                   <div className="text-[10px] text-slate-400">Ch {ap.channel} · {ap.txPower} dBm</div>
                 </div>
 
-                {/* Connected User Load */}
-                <div className="w-28 flex-shrink-0 text-left md:text-center text-xs">
-                  <div className="font-bold text-slate-900">{m.connectedCount ?? 0} <span className="font-normal text-slate-400">/ {ap.maxUsers}</span></div>
-                  <div className="text-[10px] text-slate-400">Clients Associated</div>
-                </div>
+                {/* Metrics row on mobile, inline flex children on md+ */}
+                <div className="flex flex-wrap items-center justify-between gap-2 md:contents">
+                  {/* Connected User Load */}
+                  <div className="md:w-28 flex-shrink-0 text-left md:text-center text-xs">
+                    <div className="font-bold text-slate-900">{m.connectedCount ?? 0} <span className="font-normal text-slate-400">/ {ap.maxUsers}</span></div>
+                    <div className="text-[10px] text-slate-400">Clients Associated</div>
+                  </div>
 
-                {/* Demand & Bandwidth */}
-                <div className="w-28 flex-shrink-0 text-left md:text-center text-xs hidden sm:block">
-                  <div className="font-bold text-slate-900">{m.servedBwMbps ?? 0} <span className="font-normal text-slate-400">Mbps</span></div>
-                  <div className="text-[10px] text-slate-400">of {ap.bandwidthMbps} Mbps Max</div>
+                  {/* Demand & Bandwidth */}
+                  <div className="md:w-28 flex-shrink-0 text-left md:text-center text-xs hidden sm:block">
+                    <div className="font-bold text-slate-900">{m.servedBwMbps ?? 0} <span className="font-normal text-slate-400">Mbps</span></div>
+                    <div className="text-[10px] text-slate-400">of {ap.bandwidthMbps} Mbps Max</div>
+                  </div>
+
+                  {/* Status Badge (shown inline with metrics on mobile, at end on md+) */}
+                  <div className="md:hidden flex-shrink-0 flex items-center">
+                    <LoadBadge status={!ap.isOnline ? 'Offline' : m.status ?? 'Low'} />
+                  </div>
                 </div>
 
                 {/* Utilization Progress Bar */}
-                <div className="flex-1 min-w-[120px]">
+                <div className="flex-1 min-w-0 md:min-w-[120px]">
                   <div className="flex justify-between text-xs mb-1">
                     <span className="text-slate-500 font-medium">Capacity Utilization</span>
                     <span className="font-bold font-mono text-slate-800">{util}%</span>
@@ -176,8 +184,8 @@ export default function CongestionMonitor({ onNavigate }) {
                   <ProgressBar value={util} max={100} />
                 </div>
 
-                {/* Status Badge */}
-                <div className="w-24 flex-shrink-0 flex items-center justify-end">
+                {/* Status Badge (md+ placement) */}
+                <div className="hidden md:flex w-24 flex-shrink-0 items-center justify-end">
                   <LoadBadge status={!ap.isOnline ? 'Offline' : m.status ?? 'Low'} />
                 </div>
               </div>
@@ -189,12 +197,12 @@ export default function CongestionMonitor({ onNavigate }) {
       {/* Model Transparency & Limitations Disclosure */}
       <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-2">
         <div className="flex items-center gap-2 font-bold text-slate-900">
-          <Info size={14} className="text-blue-600" />
+          <Info size={14} className="text-blue-600 flex-shrink-0" />
           <span>Simulation Engineering Methodology & Planning Limitations</span>
         </div>
         <p className="leading-relaxed text-slate-600 text-[11px]">
           Capacity utilization is computed from client spatial distribution, logarithmic RSSI eligibility, user bandwidth consumption weights, and configured AP hardware limits:
-          <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 ml-1">
+          <span className="inline-block max-w-full break-words font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 text-slate-800 sm:ml-1 mt-1 sm:mt-0">
             Utilization = Max(Client Count / Max Users, Aggregate Demand / Bandwidth Capacity)
           </span>.
         </p>

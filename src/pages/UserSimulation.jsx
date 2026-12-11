@@ -67,9 +67,9 @@ export default function UserSimulation() {
   const selectedAp = accessPoints.find((a) => a.id === selectedUser?.connectedApId);
 
   return (
-    <div className="h-full flex flex-col gap-3 page-transition overflow-y-auto pr-1">
+    <div className="h-full flex flex-col gap-3 page-transition overflow-y-auto p-3 sm:p-4 lg:p-0 lg:pr-1">
       {/* KPI Row (Step 4 & 5 Calculations) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 flex-shrink-0">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 flex-shrink-0">
         <KpiCard
           label="Simulated Population"
           value={kpis.totalUsers}
@@ -101,30 +101,30 @@ export default function UserSimulation() {
       </div>
 
       {/* Main Simulation Viewport & Controls */}
-      <div className="flex flex-col lg:flex-row gap-3 min-h-[440px]">
+      <div className="flex flex-col lg:flex-row gap-3 lg:min-h-[440px] flex-shrink-0">
         {/* 3D Canvas */}
-        <Card padding={false} className="flex-1 min-h-[380px] relative overflow-hidden border border-slate-200">
+        <Card padding={false} className="h-[300px] sm:h-[380px] lg:h-auto lg:flex-1 lg:min-h-[380px] relative overflow-hidden border border-slate-200">
           <Campus3D
             style={{ height: '100%', width: '100%' }}
             onUserSelect={(u) => setSelectedUserId(u.id)}
             cameraReset={cameraReset}
           />
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-sm text-xs text-slate-700 px-4 py-1.5 rounded-full shadow-md border border-slate-200 pointer-events-none select-none flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-            <span>Click any student to inspect RSSI and AP association · Moving users dynamically update load</span>
+          <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 max-w-[calc(100%-1.5rem)] bg-white/95 backdrop-blur-sm text-[11px] sm:text-xs text-slate-700 px-3 sm:px-4 py-1.5 rounded-full shadow-md border border-slate-200 pointer-events-none select-none flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse flex-shrink-0" />
+            <span className="truncate sm:whitespace-normal">Click any student to inspect RSSI and AP association · Moving users dynamically update load</span>
           </div>
 
           <button
             onClick={() => { setCameraReset(true); setTimeout(() => setCameraReset(false), 100); }}
-            className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            className="absolute top-3 right-3 bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm rounded-lg px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
           >
             Reset Camera
           </button>
         </Card>
 
         {/* Right Configuration & Scenario Panel */}
-        <div className="w-full lg:w-72 flex flex-col gap-3 flex-shrink-0">
+        <div className="w-full lg:w-72 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-3 flex-shrink-0">
           {/* Active Scenario Selector */}
           <Card>
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
@@ -236,11 +236,11 @@ export default function UserSimulation() {
       </div>
 
       {/* Simulation Controls Strip */}
-      <Card className="flex flex-wrap items-center justify-between gap-4 py-2.5 flex-shrink-0">
-        <div className="flex items-center gap-2">
+      <Card className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 py-2.5 flex-shrink-0">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={toggleSimulation}
-            className={`flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
+            className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-semibold rounded-lg transition-colors ${
               isRunning
                 ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
                 : 'bg-emerald-600 text-white hover:bg-emerald-700'
@@ -256,7 +256,7 @@ export default function UserSimulation() {
             <RotateCcw size={13} /> Reset Positions
           </button>
 
-          <div className="h-5 w-px bg-slate-200 mx-1" />
+          <div className="h-5 w-px bg-slate-200 mx-1 hidden sm:block" />
 
           <div className="flex items-center gap-2 text-xs">
             <span className="text-slate-500 font-medium">Speed:</span>
@@ -264,12 +264,12 @@ export default function UserSimulation() {
               value={String(speed)}
               onChange={(v) => setSpeed(parseFloat(v))}
               options={SPEED_OPTIONS}
-              className="!w-32 !py-1 text-xs"
+              className="!w-28 sm:!w-32 !py-1 text-xs"
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-4 text-xs">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
           <div className="flex items-center gap-2">
             <div className={`w-2 h-2 rounded-full ${isRunning ? 'bg-emerald-500 animate-pulse' : 'bg-slate-300'}`} />
             <span className="text-slate-600 font-medium">{isRunning ? 'Real-time Tick Engine Active' : 'Simulation Engine Paused'}</span>
@@ -285,8 +285,8 @@ export default function UserSimulation() {
       </Card>
 
       {/* Client Inspection Table (Step 4 Requirement) */}
-      <Card className="flex flex-col gap-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+      <Card className="flex flex-col gap-3 min-w-0 flex-shrink-0">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <h2 className="text-sm font-bold text-slate-900">Simulated Client Telemetry & Association Table</h2>
             <p className="text-[11px] text-slate-500">
@@ -294,21 +294,21 @@ export default function UserSimulation() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 w-full lg:w-auto">
             {/* Search Input */}
-            <div className="relative">
+            <div className="relative w-full sm:w-auto">
               <Search size={13} className="absolute left-2.5 top-2.5 text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search user..."
-                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 w-36 sm:w-48"
+                className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 w-full sm:w-48"
               />
             </div>
 
             {/* Filter Tabs */}
-            <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs">
+            <div className="flex flex-wrap sm:inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs">
               {[
                 { id: 'all', label: `All (${users.length})` },
                 { id: 'connected', label: `Connected (${kpis.connectedCount})` },
@@ -318,7 +318,7 @@ export default function UserSimulation() {
                 <button
                   key={tab.id}
                   onClick={() => setTableFilter(tab.id)}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors ${
+                  className={`flex-1 sm:flex-none px-2 sm:px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors whitespace-nowrap ${
                     tableFilter === tab.id
                       ? 'bg-white text-slate-900 shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -332,17 +332,17 @@ export default function UserSimulation() {
         </div>
 
         {/* Scrollable Table */}
-        <div className="overflow-x-auto max-h-72">
-          <table className="w-full text-left text-xs text-slate-700">
+        <div tabIndex={0} role="region" aria-label="Simulated client telemetry and association table" className="overflow-x-auto max-h-72 w-full">
+          <table className="w-full text-left text-xs text-slate-700 min-w-[640px]">
             <thead className="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 font-semibold sticky top-0 border-b border-slate-200">
               <tr>
-                <th className="px-3 py-2">User ID & Name</th>
-                <th className="px-3 py-2">Role</th>
-                <th className="px-3 py-2">Location Zone</th>
-                <th className="px-3 py-2">Connected AP</th>
-                <th className="px-3 py-2">Est. RSSI</th>
-                <th className="px-3 py-2">Signal Status</th>
-                <th className="px-3 py-2 text-right">Demand</th>
+                <th className="px-3 py-2 whitespace-nowrap">User ID & Name</th>
+                <th className="px-3 py-2 whitespace-nowrap">Role</th>
+                <th className="px-3 py-2 whitespace-nowrap">Location Zone</th>
+                <th className="px-3 py-2 whitespace-nowrap">Connected AP</th>
+                <th className="px-3 py-2 whitespace-nowrap">Est. RSSI</th>
+                <th className="px-3 py-2 whitespace-nowrap">Signal Status</th>
+                <th className="px-3 py-2 text-right whitespace-nowrap">Demand</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-medium">
