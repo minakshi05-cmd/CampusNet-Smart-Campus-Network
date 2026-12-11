@@ -1,6 +1,6 @@
 # CampusNet Twin – Smart Campus Wireless Network Digital Twin
 
-**B.E Wireless and Mobile Communication (WMC) Mini-Project | Team of 4**
+**B.E. Wireless and Mobile Communication (WMC) Mini-Project | Team of 4**
 
 ## Project Overview
 
@@ -17,6 +17,13 @@ It combines a 3D campus environment with wireless network simulations to demonst
 - **Network Analytics:** Displays AP utilization, signal strength, bandwidth and network performance.
 - **Optimization Lab:** Provides rule-based recommendations for improving network coverage and capacity.
 
+## Responsive Design & Compatibility
+
+- Improved the existing Admin Dashboard layout for mobile and tablet screens.
+- Adapted dashboard components, cards, spacing and navigation to different screen sizes.
+- Improved content fitting to reduce layout overflow and overlapping elements.
+- Preserved existing dashboard functionality and interactions while making the interface responsive.
+
 ## Technology Stack
 
 - React 19, JavaScript, Vite 8
@@ -28,6 +35,7 @@ It combines a 3D campus environment with wireless network simulations to demonst
 ## My Contribution
 
 - Developed the Admin Dashboard using Antigravity and AI-assisted, prompt-based development.
+- Improved the Admin Dashboard's responsive layout for mobile and tablet compatibility while preserving existing functionality.
 - Contributed to the project presentation alongside a teammate.
 - Worked as part of a four-member academic project team.
 
@@ -52,4 +60,4 @@ npm run build
 
 ## Team Credits
 
-Developed as a four-member academic mini-project for B.E Wireless and Mobile Communication (WMC).
+Developed as a four-member academic mini-project for B.E. Wireless and Mobile Communication (WMC).
